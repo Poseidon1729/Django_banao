@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Django Banao{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Django Banao</h1>
+        <nav>
+            <ul>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'home' %}">Home</a></li>
+                {% endif %}
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'patient_register_view' %}">Patient Register</a></li>
+                <li><a href="{% url 'doctor_register_view' %}">Doctor Register</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% block content %}
+        <h2>Welcome to Django Banao</h2>
+        <p>Your one-stop solution for all your Django needs.</p>
+        {% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2023 Django Banao. All rights reserved.</p>
+    </footer>
+</body>
+</html>
